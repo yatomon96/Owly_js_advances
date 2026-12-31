@@ -54,6 +54,12 @@ body {
   margin: 0;
 }
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 h1,
 h2 {
   font-family: var(--heading);
@@ -292,5 +298,48 @@ code {
   &::after {
     right: 0;
     border-right-color: var(--border);
+  }
+}
+.header {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.header .logo-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header .logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.header .logo-container p {
+  color: var(--text-h);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1;
+}
+
+@media (max-width: 1024px) {
+  .header {
+    height: 56px;
+    padding: 0 16px;
+  }
+
+  .header .logo {
+    width: 40px;
+    height: 40px;
+  }
+
+  .header .logo-container p {
+    font-size: 20px;
   }
 }
