@@ -6,4 +6,10 @@ document.addeventListener('DOMContentLoaded', () => {
   const promptInput=document.getElementById(`prompt`);
   const appDiv=document.getElementById(`app`);
   const form=document.getElementById(`form`);
+
+  
+  resetButton.addeventListener(`click`,()=>{
+    promptInput.value="";
+    promptInput.focus();
+  })
 });
