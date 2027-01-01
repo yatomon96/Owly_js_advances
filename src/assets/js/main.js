@@ -21,7 +21,11 @@ document.addEventListener('DOMContentLoaded', () => {
         break;
       };
       default:{
+        loadingDiv.display="block";
         getBookByPrompt(promptInput.value)
+        .then((data)=>{
+          loadingDiv.display="none";
+        })
       };
     };
     resultDiv.replaceChildren();
