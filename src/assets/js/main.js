@@ -1,5 +1,5 @@
 import '../css/style.css'
-import { openLibrary } from './openLibraryApi';
+import { getBookByPrompt,getBookDetails } from './openLibraryApi';
 
 document.addEventListener('DOMContentLoaded', () => {
   const searchButton=document.getElementById(`search-button`);
@@ -13,7 +13,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    errorDiv.textContent = '';
+    switch(promptInput.value.trim()){
+      case"":{
+        errorDiv.textContent="Please enter a genre or a a book title.";
+        setTimeout(()=>{
+        errorDiv.textContent=""},500)
+        break;
+      };
+      default:{
+        getBookByPrompt(promptInput.value)
+      };
+    };
     resultDiv.replaceChildren();
   });
 
