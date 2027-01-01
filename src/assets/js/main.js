@@ -1,4 +1,5 @@
 import '../css/style.css'
+import { openLibrary } from './openLibraryApi';
 
 document.addEventListener('DOMContentLoaded', () => {
   const searchButton=document.getElementById(`search-button`);
@@ -9,6 +10,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const loadingDiv=document.getElementById(`loading`);
   const errorDiv=document.getElementById(`error`);
   const resultDiv=document.getElementById(`result`);
+
+  searchButton.addEventListener(`click`,()=>{
+
+  });
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
