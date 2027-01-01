@@ -216,7 +216,6 @@ h2 {
   display: none;
 }
 
-.loading:empty,
 .error:empty,
 .result:empty {
   display: none;
@@ -282,4 +281,17 @@ footer {
   .button-secondary {
     justify-content: center;
   }
+}
+
+.loading{
+   border: 16px solid #f3f3f3;
+   border-radius: 50%;
+   border-top: 16px solid #3498db;
+   width: 100px;
+   height: 100px;
+   -webkit-animation: spin 2s linear infinite;
+   animation: spin 2s linear infinite;
+   align-items:center;
+   justify-content:center;
+   display:none;
 }
