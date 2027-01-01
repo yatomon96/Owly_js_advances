@@ -10,6 +10,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const errorDiv=document.getElementById(`error`);
   const resultDiv=document.getElementById(`result`);
 
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    errorDiv.textContent = '';
+    resultDiv.replaceChildren();
+  });
 
   resetButton.addEventListener('click', () => {
     promptInput.value = '';
