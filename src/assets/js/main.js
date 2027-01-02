@@ -1,34 +1,40 @@
-import '../css/style.css'
-import { getBookByPrompt,getBookDetails } from './openLibraryApi';
+import '../css/style.css';
+import { getBookByPrompt } from './openLibraryApi';
 
 document.addEventListener('DOMContentLoaded', () => {
-  const searchButton=document.getElementById(`search-button`);
-  const resetButton=document.getElementById(`reset-button`);
-  const promptInput=document.getElementById(`prompt`);
-  const appDiv=document.getElementById(`app`);
-  const form=document.getElementById(`form`);
-  const loadingDiv=document.getElementById(`loading`);
-  const errorDiv=document.getElementById(`error`);
-  const resultDiv=document.getElementById(`result`);
+  const resetButton = document.getElementById('reset-button');
+  const promptInput = document.getElementById('prompt');
+  const form = document.getElementById('form');
+  const loadingDiv = document.getElementById('loading');
+  const errorDiv = document.getElementById('error');
+  const resultDiv = document.getElementById('result');
 
-  form.addEventListener('submit', (event) => {
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    switch(promptInput.value.trim()){
-      case"":{
-        errorDiv.textContent="Please enter a genre or a a book title.";
-        setTimeout(()=>{
-        errorDiv.textContent=""},500)
-        break;
-      };
-      default:{
-        loadingDiv.display="block";
-        getBookByPrompt(promptInput.value)
-        .then((data)=>{
-          loadingDiv.display="none";
-        })
-      };
-    };
+
+    const prompt = promptInput.value.trim();
+    errorDiv.textContent = '';
     resultDiv.replaceChildren();
+
+    if (!prompt) {
+      errorDiv.textContent = 'Please enter a genre or a book title.';
+      return;
+    }
+
+    loadingDiv.hidden = false;
+
+    try {
+      const data = await getBookByPrompt(prompt);
+
+      if (data.docs.length === 0) {
+        errorDiv.textContent = 'No results found. Please try again.';
+      }
+    } catch (error) {
+      errorDiv.textContent = 'Could not load books. Please try again.';
+      console.error('Book search failed:', error);
+    } finally {
+      loadingDiv.hidden = true;
+    }
   });
 
   resetButton.addEventListener('click', () => {
