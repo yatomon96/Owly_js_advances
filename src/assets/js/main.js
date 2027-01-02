@@ -1,5 +1,6 @@
 import '../css/style.css';
 import { getBooksByCategory } from './openLibraryApi';
+import{displayBookList, displayBookDetails} from './bookView';
 
 document.addEventListener('DOMContentLoaded', () => {
   const resetButton = document.getElementById('reset-button');
@@ -28,13 +29,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (data.docs.length === 0) {
         errorDiv.textContent = 'No results found. Please try again.';
-      }
+      } else{displayBookList(data.docs)}
     } catch (error) {
       errorDiv.textContent = 'Could not load books. Please try again.';
       console.error('Book search failed:', error);
     } finally {
       loadingDiv.hidden = true;
     }
+    
   });
 
   resetButton.addEventListener('click', () => {
