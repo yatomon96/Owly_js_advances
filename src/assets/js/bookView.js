@@ -1,4 +1,30 @@
-export function displayBookDetails(book) {
+export function displayBookList(books){
+  const resultDiv = document.getElementById('result');
+  const booklist=document.createElement(`div`);
+  booklist.classList.add(`book-list`);
+  books.forEach((book) => {
+    const card=document.createElement(`article`);
+    card.className=`book-article`;
+
+    const booktitle=document.createElement(`h3`);
+    booktitle=book.title;
+
+    const bookauthor=document.createElement(`p`);
+    bookauthor.textContent =
+    book.authors?.map((author) => author.name).join(', ') || 'Unknown author';
+
+    const btnViewMore=document.createElement(`button`);
+    btnViewMore.type=`button`;
+    btnViewMore.className=`View details`;
+    btnViewMore.addEventListener(`click`,displayBookDetails(book));
+    
+    card.append(booktitle,bookauthor,btnViewMore);
+    booklist.appendChild(card);
+  });
+resultDiv.replaceChildren(list);
+};
+
+function displayBookDetails(book) {
   const resultDiv = document.getElementById('result');
   resultDiv.innerHTML = `
   <div class="book-details">
@@ -9,15 +35,4 @@ export function displayBookDetails(book) {
   <p><strong>Description:</strong> ${book.description}</p>
   </div>
   `;
-}
-export function displayBookList(books){
-  const resultDiv = document.getElementById('result');
-  resultDiv.innerHTML = '<ul class="book-list">';
-  books.forEach(book => {
-    const listItem = document.createElement('li');
-    listItem.textContent = book.title;
-    listItem.classList.add(`book-item`);
-    listItem.addEventListener('click', () => displayBookDetails(book));
-    resultDiv.querySelector('.book-list').appendChild(listItem);
-  });
 }

@@ -290,3 +290,31 @@ footer {
      0% { transform: rotate(0deg); }
      100% { transform: rotate(360deg); }
    }
+.book-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  text-align: left;
+}
+
+.book-card {
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+
+.book-card h3 {
+  margin: 0 0 8px;
+}
+
+.book-card p {
+  color: var(--muted);
+}
+
+.book-card button {
+  margin-top: auto;
+}

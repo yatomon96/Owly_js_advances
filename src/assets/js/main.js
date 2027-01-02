@@ -1,6 +1,6 @@
 import '../css/style.css';
 import { getBooksByCategory } from './openLibraryApi';
-import{displayBookList, displayBookDetails} from './bookView';
+import{displayBookList} from './bookView';
 
 document.addEventListener('DOMContentLoaded', () => {
   const resetButton = document.getElementById('reset-button');
@@ -36,7 +36,6 @@ document.addEventListener('DOMContentLoaded', () => {
     } finally {
       loadingDiv.hidden = true;
     }
-    
   });
 
   resetButton.addEventListener('click', () => {
