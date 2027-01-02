@@ -1,5 +1,5 @@
 import '../css/style.css';
-import { getBookByPrompt } from './openLibraryApi';
+import { getBooksByCategory } from './openLibraryApi';
 
 document.addEventListener('DOMContentLoaded', () => {
   const resetButton = document.getElementById('reset-button');
@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
     loadingDiv.hidden = false;
 
     try {
-      const data = await getBookByPrompt(prompt);
+      const data = await getBooksByCategory(prompt);
 
       if (data.docs.length === 0) {
         errorDiv.textContent = 'No results found. Please try again.';
@@ -40,7 +40,9 @@ document.addEventListener('DOMContentLoaded', () => {
   resetButton.addEventListener('click', () => {
     promptInput.value = '';
     errorDiv.textContent = '';
+    loadingDiv.hidden = true;
     resultDiv.replaceChildren();
     promptInput.focus();
   });
 });
+

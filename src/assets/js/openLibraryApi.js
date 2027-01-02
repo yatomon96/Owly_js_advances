@@ -1,27 +1,16 @@
-const baseUrl = 'https://openlibrary.org';
-const searchUrl = `${baseUrl}/search.json`;
+const BASE_URL = 'https://openlibrary.org';
 
 async function fetchJson(url) {
-  try {
-    const response = await fetch(url);
+  const response = await fetch(url);
 
-    if (!response.ok) {
-      throw new Error(`Connection error: ${response.status}`);
-    }
-
-    return await response.json();
-  } catch (error) {
-    console.error('Errore:', error);
-    throw error;
+  if (!response.ok) {
+    throw new Error(`Request failed: ${response.status}`);
   }
+
+  return response.json();
 }
 
-export async function getBookByPrompt(promptInput) {
-  const url = `${searchUrl}?q=${encodeURIComponent(promptInput)}`;
-  return fetchJson(url);
-}
-
-export async function getBookDetails(bookKey) {
-  const url = `${baseUrl}${bookKey}.json`;
-  return fetchJson(url);
+export function getBooksByCategory(category) {
+  const subject = category.trim().toLowerCase().replace(/\s+/g, '_');
+  return fetchJson(`${BASE_URL}/subjects/${encodeURIComponent(subject)}.json`);
 }
