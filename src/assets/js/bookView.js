@@ -7,7 +7,7 @@ export function displayBookList(books){
     card.className=`book-article`;
 
     const booktitle=document.createElement(`h3`);
-    booktitle=book.title;
+    booktitle.textContent=book.title;
 
     const bookauthor=document.createElement(`p`);
     bookauthor.textContent =
@@ -15,13 +15,14 @@ export function displayBookList(books){
 
     const btnViewMore=document.createElement(`button`);
     btnViewMore.type=`button`;
-    btnViewMore.className=`View details`;
+    btnViewMore.className=`btn-viewMore`;
+    btnViewMore.textContent=`More details`;
     btnViewMore.addEventListener(`click`,displayBookDetails(book));
     
     card.append(booktitle,bookauthor,btnViewMore);
     booklist.appendChild(card);
   });
-resultDiv.replaceChildren(list);
+resultDiv.replaceChildren(booklist);
 };
 
 function displayBookDetails(book) {

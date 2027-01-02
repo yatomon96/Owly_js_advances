@@ -27,9 +27,9 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       const data = await getBooksByCategory(prompt);
 
-      if (data.docs.length === 0) {
+      if (data.works.length === 0) {
         errorDiv.textContent = 'No results found. Please try again.';
-      } else{displayBookList(data.docs)}
+      } else{displayBookList(data.works)}
     } catch (error) {
       errorDiv.textContent = 'Could not load books. Please try again.';
       console.error('Book search failed:', error);
